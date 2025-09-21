@@ -11,12 +11,16 @@ if os.path.exists(pathVariable):
         
         for extension in listOfFileExtensions:
             for file in os.listdir(pathVariable):
-                if os.path.isfile(os.path.join(pathVariable,file)):
-                    if os.path.join(pathVariable,file).lower().endswith(extension):
+                filePath = os.path.join(pathVariable,file)#path to file directory
+                if os.path.isfile(filePath):
+                    if filePath.lower().endswith(extension.lower()):
                         extensionFolderName = (f'{extension.upper()} files')
                         extensionFolderPath = os.path.join(folderPath,extensionFolderName)# contains path to the folder current file is being sorted into
                         os.makedirs(extensionFolderPath, exist_ok=True)
-                        shutil.move(os.path.join(pathVariable,file),extensionFolderPath)
+                        try:
+                            shutil.move(filePath,extensionFolderPath)
+                        except shutil.Error:
+                            os.remove(filePath)
     else:
         print(f'{folderPath} doesn\'t exist')
 else:
